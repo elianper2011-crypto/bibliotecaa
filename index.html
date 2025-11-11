@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biblioteca: Mentes Creativas de 9nos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Biblioteca: Mentes Creativas de 9nos</h1>
+      <p class="subtitle">Espacio para compartir los proyectos de los estudiantes del grado noveno</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="upload-card card">
+      <h2>Subir trabajo</h2>
+      <form id="uploadForm">
+        <label>Contraseña para subir (ejemplo):</label>
+        <input type="password" id="password" placeholder="Contraseña" required value="example1234" />
+
+        <label>Nombre del estudiante</label>
+        <input type="text" id="studentName" placeholder="Ej: Ana Pérez" required />
+
+        <label>Materia</label>
+        <input type="text" id="subject" placeholder="Ej: Matemáticas" required />
+
+        <label>Enlace del trabajo (o URL de Drive)</label>
+        <input type="url" id="workLink" placeholder="https://..." required />
+
+        <div class="buttons">
+          <button type="submit" id="submitBtn">Subir trabajo</button>
+          <button type="reset" id="resetBtn" class="secondary">Limpiar</button>
+        </div>
+      </form>
+      <div id="message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section class="table-card card">
+      <h2>Trabajos compartidos</h2>
+      <div id="tableWrapper">
+        <table id="worksTable">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Materia</th>
+              <th>Enlace</th>
+              <th>Fecha y hora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" class="muted">Cargando datos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="iframeFallback" class="iframe-wrap" hidden>
+        <p class="muted">Si la tabla no se carga automáticamente, puede verse abajo (vista incrustada).</p>
+        <iframe id="sheetIframe" src="" frameborder="0"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Biblioteca: Mentes Creativas de 9nos</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
